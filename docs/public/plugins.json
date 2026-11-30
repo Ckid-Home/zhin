@@ -270,6 +270,22 @@
       "lastUpdate": "2026-11-24T07:30:48.231Z"
     },
     {
+      "name": "@zhin.js/adapter-onebot-events",
+      "displayName": "onebot-events",
+      "description": "Shared OneBot v11 / NapCat / icqq raw notice and request to canonical side event mapping for Zhin adapters",
+      "author": "GitHub Actions",
+      "isOfficial": true,
+      "category": [
+        "adapter"
+      ],
+      "version": "0.0.17",
+      "npm": "https://www.npmjs.com/package/@zhin.js/adapter-onebot-events",
+      "github": "git+https://github.com/zhinjs/zhin.git",
+      "homepage": "https://github.com/zhinjs/zhin#readme",
+      "tags": [],
+      "lastUpdate": "2026-11-24T07:29:00.622Z"
+    },
+    {
       "name": "@zhin.js/adapter-onebot11",
       "displayName": "onebot11",
       "description": "OneBot 11 adapter: forward WebSocket client with reverse WS support, for any OneBot 11 implementation.",
@@ -2060,10 +2076,10 @@
     }
   ],
   "stats": {
-    "total": 110,
-    "official": 110,
-    "adapters": 22,
+    "total": 111,
+    "official": 111,
+    "adapters": 23,
     "community": 0
   },
-  "updatedAt": "2026-11-29T06:51:09.768Z"
+  "updatedAt": "2026-11-30T07:34:45.179Z"
 }
