@@ -1954,6 +1954,28 @@
       "lastUpdate": "2026-06-18T17:16:37.859Z"
     },
     {
+      "name": "@zhin.js/service-activity-feedback",
+      "displayName": "service-activity-feedback",
+      "description": "Shows typing, reactions or status messages while the AI is thinking or working, based on each platform's capabilities.",
+      "author": "GitHub Actions",
+      "isOfficial": true,
+      "category": [
+        "service",
+        "ai"
+      ],
+      "version": "1.1.40",
+      "npm": "https://www.npmjs.com/package/@zhin.js/service-activity-feedback",
+      "github": "git+https://github.com/zhinjs/zhin.git",
+      "homepage": "https://github.com/zhinjs/zhin#readme",
+      "tags": [
+        "zhin.js",
+        "typing-indicator",
+        "reactions",
+        "ai-status"
+      ],
+      "lastUpdate": "2026-11-24T07:31:31.290Z"
+    },
+    {
       "name": "@zhin.js/service-typesafe",
       "displayName": "service-typesafe",
       "description": "Connects TypeSafe Choice and Score decision models to the inference runtime.",
@@ -2054,10 +2076,10 @@
     }
   ],
   "stats": {
-    "total": 110,
-    "official": 110,
+    "total": 111,
+    "official": 111,
     "adapters": 23,
     "community": 0
   },
-  "updatedAt": "2026-12-02T21:04:15.185Z"
+  "updatedAt": "2026-12-04T00:42:56.746Z"
 }
