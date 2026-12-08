@@ -1774,26 +1774,6 @@
       "lastUpdate": "2026-12-04T09:29:25.567Z"
     },
     {
-      "name": "@zhin.js/process-monitor",
-      "displayName": "process-monitor",
-      "description": "Records starts, restarts and crashes, with a status command and a Console panel for memory and uptime.",
-      "author": "GitHub Actions",
-      "isOfficial": true,
-      "category": [],
-      "version": "1.1.27",
-      "npm": "https://www.npmjs.com/package/@zhin.js/process-monitor",
-      "github": "git+https://github.com/zhinjs/zhin.git",
-      "homepage": "https://github.com/zhinjs/zhin#readme",
-      "tags": [
-        "zhin.js",
-        "monitoring",
-        "process",
-        "uptime",
-        "restart"
-      ],
-      "lastUpdate": "2026-12-04T09:29:03.039Z"
-    },
-    {
       "name": "@zhin.js/prompt-section",
       "displayName": "prompt-section",
       "description": "Generation-owned Agent Prompt Section Feature for Zhin Plugin Runtime",
@@ -2041,10 +2021,10 @@
     }
   ],
   "stats": {
-    "total": 109,
-    "official": 109,
+    "total": 108,
+    "official": 108,
     "adapters": 22,
     "community": 0
   },
-  "updatedAt": "2026-12-07T07:29:51.424Z"
+  "updatedAt": "2026-12-08T10:35:47.186Z"
 }
