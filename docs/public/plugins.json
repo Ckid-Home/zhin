@@ -36,6 +36,27 @@
       "lastUpdate": "2026-12-04T09:26:41.763Z"
     },
     {
+      "name": "@zhin.js/adapter-bilibili-live",
+      "displayName": "bilibili-live",
+      "description": "Bilibili live danmaku adapter (experimental): reads danmaku in your own live room and replies once per danmaku window.",
+      "author": "GitHub Actions",
+      "isOfficial": true,
+      "category": [
+        "adapter"
+      ],
+      "version": "0.1.22",
+      "npm": "https://www.npmjs.com/package/@zhin.js/adapter-bilibili-live",
+      "github": "git+https://github.com/zhinjs/zhin.git",
+      "homepage": "https://github.com/zhinjs/zhin#readme",
+      "tags": [
+        "zhin.js",
+        "bilibili",
+        "live-streaming",
+        "danmaku"
+      ],
+      "lastUpdate": "2026-12-04T09:27:09.334Z"
+    },
+    {
       "name": "@zhin.js/adapter-dingtalk",
       "displayName": "dingtalk",
       "description": "DingTalk bot adapter: HTTP webhook messaging with signature verification and automatic access-token refresh.",
@@ -1688,6 +1709,20 @@
       "lastUpdate": "2026-12-04T09:29:56.237Z"
     },
     {
+      "name": "@zhin.js/plugin-test-kit",
+      "displayName": "plugin-test-kit",
+      "description": "Real Plugin Runtime integration fixtures with synthetic IM endpoints",
+      "author": "GitHub Actions",
+      "isOfficial": true,
+      "category": [],
+      "version": "1.0.1",
+      "npm": "https://www.npmjs.com/package/@zhin.js/plugin-test-kit",
+      "github": "git+https://github.com/zhinjs/zhin.git",
+      "homepage": "https://github.com/zhinjs/zhin#readme",
+      "tags": [],
+      "lastUpdate": "2026-10-15T10:00:56.057Z"
+    },
+    {
       "name": "@zhin.js/plugin-text-adventure",
       "displayName": "plugin-text-adventure",
       "description": "An interactive story with 31 areas, 15 items and 15 endings.",
@@ -1772,6 +1807,26 @@
         "猜谜"
       ],
       "lastUpdate": "2026-12-04T09:29:25.567Z"
+    },
+    {
+      "name": "@zhin.js/process-monitor",
+      "displayName": "process-monitor",
+      "description": "Records starts, restarts and crashes, with a status command and a Console panel for memory and uptime.",
+      "author": "GitHub Actions",
+      "isOfficial": true,
+      "category": [],
+      "version": "1.1.27",
+      "npm": "https://www.npmjs.com/package/@zhin.js/process-monitor",
+      "github": "git+https://github.com/zhinjs/zhin.git",
+      "homepage": "https://github.com/zhinjs/zhin#readme",
+      "tags": [
+        "zhin.js",
+        "monitoring",
+        "process",
+        "uptime",
+        "restart"
+      ],
+      "lastUpdate": "2026-12-04T09:29:03.039Z"
     },
     {
       "name": "@zhin.js/prompt-section",
@@ -2021,10 +2076,10 @@
     }
   ],
   "stats": {
-    "total": 108,
-    "official": 108,
-    "adapters": 22,
+    "total": 111,
+    "official": 111,
+    "adapters": 23,
     "community": 0
   },
-  "updatedAt": "2026-12-09T10:47:22.706Z"
+  "updatedAt": "2026-12-10T13:59:48.565Z"
 }
