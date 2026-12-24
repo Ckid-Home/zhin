@@ -7,7 +7,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.39",
+      "version": "1.1.40",
       "npm": "https://www.npmjs.com/package/@zhin.js/a2a",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -17,7 +17,7 @@
         "agent2agent",
         "agent-mesh"
       ],
-      "lastUpdate": "2026-12-23T02:50:08.703Z"
+      "lastUpdate": "2026-12-23T08:16:18.971Z"
     },
     {
       "name": "@zhin.js/acp",
@@ -26,7 +26,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "0.1.3",
+      "version": "0.1.5",
       "npm": "https://www.npmjs.com/package/@zhin.js/acp",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -37,7 +37,7 @@
         "coding-agent",
         "collaborator"
       ],
-      "lastUpdate": "2026-12-23T02:51:04.280Z"
+      "lastUpdate": "2026-12-23T08:18:36.362Z"
     },
     {
       "name": "@zhin.js/adapter",
@@ -48,12 +48,12 @@
       "category": [
         "adapter"
       ],
-      "version": "1.6.21",
+      "version": "1.6.22",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:06.741Z"
+      "lastUpdate": "2026-12-23T08:17:25.223Z"
     },
     {
       "name": "@zhin.js/adapter-bilibili-live",
@@ -64,7 +64,7 @@
       "category": [
         "adapter"
       ],
-      "version": "0.1.44",
+      "version": "0.1.46",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-bilibili-live",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -74,7 +74,7 @@
         "live-streaming",
         "danmaku"
       ],
-      "lastUpdate": "2026-12-23T02:49:43.054Z"
+      "lastUpdate": "2026-12-23T08:16:04.019Z"
     },
     {
       "name": "@zhin.js/adapter-dingtalk",
@@ -85,7 +85,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-dingtalk",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -95,7 +95,7 @@
         "钉钉",
         "webhook"
       ],
-      "lastUpdate": "2026-12-23T02:50:50.270Z"
+      "lastUpdate": "2026-12-23T08:17:28.761Z"
     },
     {
       "name": "@zhin.js/adapter-discord",
@@ -106,7 +106,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.63",
+      "version": "1.1.65",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-discord",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -116,7 +116,7 @@
         "gateway",
         "websocket"
       ],
-      "lastUpdate": "2026-12-23T02:52:31.447Z"
+      "lastUpdate": "2026-12-23T08:16:14.542Z"
     },
     {
       "name": "@zhin.js/adapter-email",
@@ -128,7 +128,7 @@
         "adapter",
         "ai"
       ],
-      "version": "1.1.61",
+      "version": "1.1.63",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-email",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -138,7 +138,7 @@
         "smtp",
         "imap"
       ],
-      "lastUpdate": "2026-12-23T02:49:50.823Z"
+      "lastUpdate": "2026-12-23T08:17:03.759Z"
     },
     {
       "name": "@zhin.js/adapter-github",
@@ -149,7 +149,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-github",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -160,7 +160,7 @@
         "pull-requests",
         "webhook"
       ],
-      "lastUpdate": "2026-12-23T02:52:28.760Z"
+      "lastUpdate": "2026-12-23T08:16:36.575Z"
     },
     {
       "name": "@zhin.js/adapter-icqq",
@@ -171,7 +171,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.2.30",
+      "version": "1.2.32",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-icqq",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -181,7 +181,7 @@
         "qq",
         "tencent"
       ],
-      "lastUpdate": "2026-12-23T02:50:33.705Z"
+      "lastUpdate": "2026-12-23T08:17:14.328Z"
     },
     {
       "name": "@zhin.js/adapter-kook",
@@ -192,7 +192,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-kook",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -203,7 +203,7 @@
         "websocket",
         "webhook"
       ],
-      "lastUpdate": "2026-12-23T02:50:12.210Z"
+      "lastUpdate": "2026-12-23T08:16:34.775Z"
     },
     {
       "name": "@zhin.js/adapter-lark",
@@ -214,7 +214,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-lark",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -224,7 +224,7 @@
         "feishu",
         "飞书"
       ],
-      "lastUpdate": "2026-12-23T02:52:55.495Z"
+      "lastUpdate": "2026-12-23T08:18:07.406Z"
     },
     {
       "name": "@zhin.js/adapter-line",
@@ -235,7 +235,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-line",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -245,7 +245,7 @@
         "messaging-api",
         "webhook"
       ],
-      "lastUpdate": "2026-12-23T02:51:19.419Z"
+      "lastUpdate": "2026-12-23T08:17:59.623Z"
     },
     {
       "name": "@zhin.js/adapter-milky",
@@ -256,7 +256,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-milky",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -266,7 +266,7 @@
         "qq",
         "websocket"
       ],
-      "lastUpdate": "2026-12-23T02:50:48.868Z"
+      "lastUpdate": "2026-12-23T08:17:27.272Z"
     },
     {
       "name": "@zhin.js/adapter-napcat",
@@ -277,7 +277,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-napcat",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -287,23 +287,7 @@
         "onebot11",
         "qq"
       ],
-      "lastUpdate": "2026-12-23T02:50:51.862Z"
-    },
-    {
-      "name": "@zhin.js/adapter-onebot-events",
-      "displayName": "onebot-events",
-      "description": "Shared OneBot v11 / NapCat / icqq raw notice and request to canonical side event mapping for Zhin adapters",
-      "author": "GitHub Actions",
-      "isOfficial": true,
-      "category": [
-        "adapter"
-      ],
-      "version": "0.0.38",
-      "npm": "https://www.npmjs.com/package/@zhin.js/adapter-onebot-events",
-      "github": "git+https://github.com/zhinjs/zhin.git",
-      "homepage": "https://github.com/zhinjs/zhin#readme",
-      "tags": [],
-      "lastUpdate": "2026-12-22T04:40:42.454Z"
+      "lastUpdate": "2026-12-23T08:18:38.737Z"
     },
     {
       "name": "@zhin.js/adapter-onebot11",
@@ -314,7 +298,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-onebot11",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -324,7 +308,7 @@
         "onebot11",
         "qq"
       ],
-      "lastUpdate": "2026-12-23T02:51:57.829Z"
+      "lastUpdate": "2026-12-23T08:20:40.227Z"
     },
     {
       "name": "@zhin.js/adapter-onebot12",
@@ -335,7 +319,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-onebot12",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -345,7 +329,7 @@
         "onebot12",
         "websocket"
       ],
-      "lastUpdate": "2026-12-23T02:50:26.058Z"
+      "lastUpdate": "2026-12-23T08:17:07.418Z"
     },
     {
       "name": "@zhin.js/adapter-qq",
@@ -356,7 +340,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.65",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-qq",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -366,7 +350,7 @@
         "qq-official",
         "tencent"
       ],
-      "lastUpdate": "2026-12-23T02:50:35.307Z"
+      "lastUpdate": "2026-12-23T11:51:33.066Z"
     },
     {
       "name": "@zhin.js/adapter-sandbox",
@@ -377,7 +361,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.3.28",
+      "version": "1.3.30",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-sandbox",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -387,7 +371,7 @@
         "testing",
         "development"
       ],
-      "lastUpdate": "2026-12-23T02:54:06.252Z"
+      "lastUpdate": "2026-12-23T08:18:38.087Z"
     },
     {
       "name": "@zhin.js/adapter-satori",
@@ -398,7 +382,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.63",
+      "version": "1.1.65",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-satori",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -408,7 +392,7 @@
         "websocket",
         "webhook"
       ],
-      "lastUpdate": "2026-12-23T02:50:14.042Z"
+      "lastUpdate": "2026-12-23T08:25:47.834Z"
     },
     {
       "name": "@zhin.js/adapter-slack",
@@ -419,7 +403,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-slack",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -429,7 +413,7 @@
         "socket-mode",
         "events-api"
       ],
-      "lastUpdate": "2026-12-23T02:53:14.093Z"
+      "lastUpdate": "2026-12-23T08:19:00.805Z"
     },
     {
       "name": "@zhin.js/adapter-telegram",
@@ -440,7 +424,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-telegram",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -450,7 +434,7 @@
         "bot-api",
         "long-polling"
       ],
-      "lastUpdate": "2026-12-23T02:50:27.819Z"
+      "lastUpdate": "2026-12-23T08:17:55.238Z"
     },
     {
       "name": "@zhin.js/adapter-wechat-mp",
@@ -461,7 +445,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-wechat-mp",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -471,7 +455,7 @@
         "微信",
         "official-account"
       ],
-      "lastUpdate": "2026-12-23T02:50:26.394Z"
+      "lastUpdate": "2026-12-23T08:20:00.627Z"
     },
     {
       "name": "@zhin.js/adapter-wecom",
@@ -482,7 +466,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.1.62",
+      "version": "1.1.64",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-wecom",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -492,7 +476,7 @@
         "企业微信",
         "wechat-work"
       ],
-      "lastUpdate": "2026-12-23T02:50:50.966Z"
+      "lastUpdate": "2026-12-23T08:17:38.771Z"
     },
     {
       "name": "@zhin.js/adapter-weixin-ilink",
@@ -503,7 +487,7 @@
       "category": [
         "adapter"
       ],
-      "version": "1.2.24",
+      "version": "1.2.27",
       "npm": "https://www.npmjs.com/package/@zhin.js/adapter-weixin-ilink",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -514,7 +498,7 @@
         "ilink",
         "clawbot"
       ],
-      "lastUpdate": "2026-12-23T02:51:56.400Z"
+      "lastUpdate": "2026-12-23T11:47:30.870Z"
     },
     {
       "name": "@zhin.js/agent",
@@ -523,12 +507,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.12.0",
+      "version": "1.12.2",
       "npm": "https://www.npmjs.com/package/@zhin.js/agent",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:51:45.070Z"
+      "lastUpdate": "2026-12-23T08:19:27.851Z"
     },
     {
       "name": "@zhin.js/agent-feature",
@@ -553,12 +537,12 @@
       "category": [
         "ai"
       ],
-      "version": "1.9.22",
+      "version": "1.9.23",
       "npm": "https://www.npmjs.com/package/@zhin.js/ai",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:45.653Z"
+      "lastUpdate": "2026-12-23T08:17:26.350Z"
     },
     {
       "name": "@zhin.js/cli",
@@ -569,7 +553,7 @@
       "category": [
         "framework"
       ],
-      "version": "1.10.22",
+      "version": "1.10.23",
       "npm": "https://www.npmjs.com/package/@zhin.js/cli",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -580,7 +564,7 @@
         "command-line",
         "tool"
       ],
-      "lastUpdate": "2026-12-23T02:50:38.956Z"
+      "lastUpdate": "2026-12-23T08:17:20.451Z"
     },
     {
       "name": "@zhin.js/client",
@@ -591,12 +575,12 @@
       "category": [
         "framework"
       ],
-      "version": "1.5.19",
+      "version": "1.5.21",
       "npm": "https://www.npmjs.com/package/@zhin.js/client",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:09.887Z"
+      "lastUpdate": "2026-12-23T08:15:48.751Z"
     },
     {
       "name": "@zhin.js/command",
@@ -605,12 +589,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.5.13",
+      "version": "1.5.15",
       "npm": "https://www.npmjs.com/package/@zhin.js/command",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:51:45.068Z"
+      "lastUpdate": "2026-12-23T08:15:34.562Z"
     },
     {
       "name": "@zhin.js/component",
@@ -619,12 +603,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.2.13",
+      "version": "1.2.14",
       "npm": "https://www.npmjs.com/package/@zhin.js/component",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:49:12.884Z"
+      "lastUpdate": "2026-12-23T08:15:56.555Z"
     },
     {
       "name": "@zhin.js/components",
@@ -633,12 +617,26 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.2.6",
+      "version": "1.2.7",
       "npm": "https://www.npmjs.com/package/@zhin.js/components",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:49:51.514Z"
+      "lastUpdate": "2026-12-23T06:13:44.694Z"
+    },
+    {
+      "name": "@zhin.js/console",
+      "displayName": "console",
+      "description": "Zhin Console contracts: RPC names, payloads and permission map (root), plugin Page / Layout / navigation contract (/plugin), browser entry registration types (/entries)",
+      "author": "GitHub Actions",
+      "isOfficial": true,
+      "category": [],
+      "version": "3.2.1",
+      "npm": "https://www.npmjs.com/package/@zhin.js/console",
+      "github": "git+https://github.com/zhinjs/zhin.git",
+      "homepage": "https://github.com/zhinjs/zhin#readme",
+      "tags": [],
+      "lastUpdate": "2026-12-23T08:16:48.541Z"
     },
     {
       "name": "@zhin.js/console-contract",
@@ -705,12 +703,12 @@
       "category": [
         "framework"
       ],
-      "version": "1.16.0",
+      "version": "1.16.2",
       "npm": "https://www.npmjs.com/package/@zhin.js/core",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:16.415Z"
+      "lastUpdate": "2026-12-23T08:17:27.881Z"
     },
     {
       "name": "@zhin.js/database",
@@ -719,7 +717,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.2.11",
+      "version": "1.2.12",
       "npm": "https://www.npmjs.com/package/@zhin.js/database",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -734,7 +732,7 @@
         "mongodb",
         "redis"
       ],
-      "lastUpdate": "2026-12-23T02:49:37.007Z"
+      "lastUpdate": "2026-12-23T08:15:26.757Z"
     },
     {
       "name": "@zhin.js/dependency",
@@ -808,7 +806,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.9.22",
+      "version": "1.9.23",
       "npm": "https://www.npmjs.com/package/@zhin.js/gateway",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -818,7 +816,7 @@
         "console",
         "rbac"
       ],
-      "lastUpdate": "2026-12-23T02:53:40.217Z"
+      "lastUpdate": "2026-12-23T08:16:19.714Z"
     },
     {
       "name": "@zhin.js/handler",
@@ -827,12 +825,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.34",
+      "version": "1.1.35",
       "npm": "https://www.npmjs.com/package/@zhin.js/handler",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:45.257Z"
+      "lastUpdate": "2026-12-23T08:15:35.601Z"
     },
     {
       "name": "@zhin.js/harness",
@@ -930,12 +928,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.9.2",
+      "version": "1.9.3",
       "npm": "https://www.npmjs.com/package/@zhin.js/http",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:37.129Z"
+      "lastUpdate": "2026-12-23T08:16:18.763Z"
     },
     {
       "name": "@zhin.js/im-contract",
@@ -986,12 +984,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.8.3",
+      "version": "1.8.4",
       "npm": "https://www.npmjs.com/package/@zhin.js/kernel",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:52:47.252Z"
+      "lastUpdate": "2026-12-23T08:15:36.360Z"
     },
     {
       "name": "@zhin.js/layout",
@@ -1014,7 +1012,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.3.2",
+      "version": "1.3.3",
       "npm": "https://www.npmjs.com/package/@zhin.js/logger",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1026,7 +1024,7 @@
         "structured",
         "debug"
       ],
-      "lastUpdate": "2026-12-11T13:15:12.984Z"
+      "lastUpdate": "2026-12-23T08:16:20.091Z"
     },
     {
       "name": "@zhin.js/mcp",
@@ -1038,7 +1036,7 @@
         "service",
         "ai"
       ],
-      "version": "1.1.47",
+      "version": "1.1.48",
       "npm": "https://www.npmjs.com/package/@zhin.js/mcp",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1053,21 +1051,7 @@
         "assistant",
         "llm"
       ],
-      "lastUpdate": "2026-12-23T02:48:46.248Z"
-    },
-    {
-      "name": "@zhin.js/mcp-feature",
-      "displayName": "mcp-feature",
-      "description": "Convention-based MCP client Feature for Zhin Plugin Runtime",
-      "author": "GitHub Actions",
-      "isOfficial": true,
-      "category": [],
-      "version": "1.2.11",
-      "npm": "https://www.npmjs.com/package/@zhin.js/mcp-feature",
-      "github": "git+https://github.com/zhinjs/zhin.git",
-      "homepage": "https://github.com/zhinjs/zhin#readme",
-      "tags": [],
-      "lastUpdate": "2026-12-22T04:41:38.650Z"
+      "lastUpdate": "2026-12-23T08:15:46.621Z"
     },
     {
       "name": "@zhin.js/middleware",
@@ -1076,12 +1060,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.35",
+      "version": "1.1.36",
       "npm": "https://www.npmjs.com/package/@zhin.js/middleware",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:51:51.072Z"
+      "lastUpdate": "2026-12-23T08:15:55.805Z"
     },
     {
       "name": "@zhin.js/page",
@@ -1104,12 +1088,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.3.20",
+      "version": "1.3.21",
       "npm": "https://www.npmjs.com/package/@zhin.js/pagemanager",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:07.444Z"
+      "lastUpdate": "2026-12-23T08:16:50.186Z"
     },
     {
       "name": "@zhin.js/permission",
@@ -1118,12 +1102,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.3.13",
+      "version": "1.3.14",
       "npm": "https://www.npmjs.com/package/@zhin.js/permission",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:51:49.559Z"
+      "lastUpdate": "2026-12-23T08:16:57.787Z"
     },
     {
       "name": "@zhin.js/plugin-60s",
@@ -1132,7 +1116,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.40",
+      "version": "1.1.41",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-60s",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1143,7 +1127,7 @@
         "weather",
         "hot-search"
       ],
-      "lastUpdate": "2026-12-23T02:51:29.061Z"
+      "lastUpdate": "2026-12-23T08:19:53.029Z"
     },
     {
       "name": "@zhin.js/plugin-answers",
@@ -1152,7 +1136,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "0.0.48",
+      "version": "0.0.50",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-answers",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1162,7 +1146,7 @@
         "quiz",
         "fun"
       ],
-      "lastUpdate": "2026-12-23T02:51:10.143Z"
+      "lastUpdate": "2026-12-23T08:18:52.951Z"
     },
     {
       "name": "@zhin.js/plugin-bilibili",
@@ -1171,7 +1155,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "0.2.14",
+      "version": "0.2.15",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-bilibili",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1181,7 +1165,7 @@
         "subscription",
         "live-alert"
       ],
-      "lastUpdate": "2026-12-23T02:52:03.988Z"
+      "lastUpdate": "2026-12-23T08:18:01.184Z"
     },
     {
       "name": "@zhin.js/plugin-blackjack",
@@ -1192,7 +1176,7 @@
       "category": [
         "game"
       ],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-blackjack",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1202,7 +1186,7 @@
         "card-game",
         "21点"
       ],
-      "lastUpdate": "2026-12-23T02:51:24.453Z"
+      "lastUpdate": "2026-12-23T08:17:14.647Z"
     },
     {
       "name": "@zhin.js/plugin-calendar",
@@ -1211,7 +1195,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "0.1.50",
+      "version": "0.1.52",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-calendar",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1222,7 +1206,7 @@
         "google-calendar",
         "outlook"
       ],
-      "lastUpdate": "2026-12-23T02:51:35.156Z"
+      "lastUpdate": "2026-12-23T08:18:28.164Z"
     },
     {
       "name": "@zhin.js/plugin-code-runner",
@@ -1231,7 +1215,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.2.18",
+      "version": "1.2.19",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-code-runner",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1242,7 +1226,7 @@
         "javascript",
         "python"
       ],
-      "lastUpdate": "2026-12-23T02:52:33.523Z"
+      "lastUpdate": "2026-12-23T08:19:57.741Z"
     },
     {
       "name": "@zhin.js/plugin-content-moderation",
@@ -1251,7 +1235,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.60",
+      "version": "1.1.62",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-content-moderation",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1261,7 +1245,7 @@
         "content-safety",
         "filter"
       ],
-      "lastUpdate": "2026-12-23T02:51:19.828Z"
+      "lastUpdate": "2026-12-23T08:19:05.431Z"
     },
     {
       "name": "@zhin.js/plugin-dice-duel",
@@ -1270,7 +1254,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-dice-duel",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1280,7 +1264,7 @@
         "duel",
         "骰子"
       ],
-      "lastUpdate": "2026-12-23T02:53:30.305Z"
+      "lastUpdate": "2026-12-23T08:18:04.068Z"
     },
     {
       "name": "@zhin.js/plugin-dungeon-expedition",
@@ -1289,7 +1273,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-dungeon-expedition",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1300,7 +1284,7 @@
         "roguelike",
         "地牢"
       ],
-      "lastUpdate": "2026-12-23T03:07:29.240Z"
+      "lastUpdate": "2026-12-23T08:17:40.813Z"
     },
     {
       "name": "@zhin.js/plugin-earthquake",
@@ -1309,7 +1293,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "0.2.14",
+      "version": "0.2.15",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-earthquake",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1320,7 +1304,7 @@
         "usgs",
         "地震"
       ],
-      "lastUpdate": "2026-12-23T02:54:12.943Z"
+      "lastUpdate": "2026-12-23T08:18:37.794Z"
     },
     {
       "name": "@zhin.js/plugin-game-hub",
@@ -1331,7 +1315,7 @@
       "category": [
         "game"
       ],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-game-hub",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1342,7 +1326,7 @@
         "stats",
         "游戏大厅"
       ],
-      "lastUpdate": "2026-12-23T02:52:13.574Z"
+      "lastUpdate": "2026-12-23T08:18:26.658Z"
     },
     {
       "name": "@zhin.js/plugin-github-notify",
@@ -1375,7 +1359,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-group-suite",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1386,7 +1370,7 @@
         "statistics",
         "welcome"
       ],
-      "lastUpdate": "2026-12-23T02:51:32.300Z"
+      "lastUpdate": "2026-12-23T08:18:40.210Z"
     },
     {
       "name": "@zhin.js/plugin-guess-number",
@@ -1395,7 +1379,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-guess-number",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1405,7 +1389,7 @@
         "puzzle",
         "猜数字"
       ],
-      "lastUpdate": "2026-12-23T03:07:58.679Z"
+      "lastUpdate": "2026-12-23T08:20:12.039Z"
     },
     {
       "name": "@zhin.js/plugin-html-renderer",
@@ -1441,7 +1425,7 @@
       "category": [
         "ai"
       ],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-idiom-chain",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1451,7 +1435,7 @@
         "word-chain",
         "成语接龙"
       ],
-      "lastUpdate": "2026-12-23T03:06:37.530Z"
+      "lastUpdate": "2026-12-23T08:18:25.356Z"
     },
     {
       "name": "@zhin.js/plugin-ledger",
@@ -1460,7 +1444,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.0.28",
+      "version": "1.0.29",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-ledger",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1471,7 +1455,7 @@
         "bookkeeping",
         "记账"
       ],
-      "lastUpdate": "2026-12-23T02:51:35.175Z"
+      "lastUpdate": "2026-12-23T08:19:10.985Z"
     },
     {
       "name": "@zhin.js/plugin-link-poster",
@@ -1480,7 +1464,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-link-poster",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1491,7 +1475,7 @@
         "github",
         "xiaohongshu"
       ],
-      "lastUpdate": "2026-12-23T02:51:52.098Z"
+      "lastUpdate": "2026-12-23T08:18:19.794Z"
     },
     {
       "name": "@zhin.js/plugin-lottery",
@@ -1500,7 +1484,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.47",
+      "version": "1.1.49",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-lottery",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1511,7 +1495,7 @@
         "ssq",
         "dlt"
       ],
-      "lastUpdate": "2026-12-23T02:52:01.800Z"
+      "lastUpdate": "2026-12-23T08:18:33.306Z"
     },
     {
       "name": "@zhin.js/plugin-music",
@@ -1520,7 +1504,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-music",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1530,7 +1514,7 @@
         "qq-music",
         "netease-music"
       ],
-      "lastUpdate": "2026-12-23T02:51:58.005Z"
+      "lastUpdate": "2026-12-23T08:18:50.648Z"
     },
     {
       "name": "@zhin.js/plugin-nettools",
@@ -1541,7 +1525,7 @@
       "category": [
         "ai"
       ],
-      "version": "0.2.14",
+      "version": "0.2.15",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-nettools",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1552,7 +1536,7 @@
         "dns",
         "domain"
       ],
-      "lastUpdate": "2026-12-23T02:55:33.374Z"
+      "lastUpdate": "2026-12-23T08:18:30.926Z"
     },
     {
       "name": "@zhin.js/plugin-qrcode",
@@ -1561,7 +1545,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-qrcode",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1571,7 +1555,7 @@
         "qr",
         "二维码"
       ],
-      "lastUpdate": "2026-12-23T02:53:31.636Z"
+      "lastUpdate": "2026-12-23T08:18:30.186Z"
     },
     {
       "name": "@zhin.js/plugin-reminder",
@@ -1580,7 +1564,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.0.38",
+      "version": "1.0.39",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-reminder",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1590,7 +1574,7 @@
         "schedule",
         "提醒"
       ],
-      "lastUpdate": "2026-12-23T02:52:33.255Z"
+      "lastUpdate": "2026-12-23T08:19:25.792Z"
     },
     {
       "name": "@zhin.js/plugin-repeater",
@@ -1599,7 +1583,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-repeater",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1609,7 +1593,7 @@
         "echo",
         "复读机"
       ],
-      "lastUpdate": "2026-12-23T02:53:03.353Z"
+      "lastUpdate": "2026-12-23T08:18:34.612Z"
     },
     {
       "name": "@zhin.js/plugin-roulette",
@@ -1620,7 +1604,7 @@
       "category": [
         "game"
       ],
-      "version": "0.1.48",
+      "version": "0.1.50",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-roulette",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1630,7 +1614,7 @@
         "party-game",
         "俄罗斯轮盘"
       ],
-      "lastUpdate": "2026-12-23T03:08:31.625Z"
+      "lastUpdate": "2026-12-23T08:20:27.468Z"
     },
     {
       "name": "@zhin.js/plugin-rps",
@@ -1639,7 +1623,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-rps",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1649,7 +1633,7 @@
         "rps",
         "猜拳"
       ],
-      "lastUpdate": "2026-12-23T03:06:37.109Z"
+      "lastUpdate": "2026-12-23T08:19:29.840Z"
     },
     {
       "name": "@zhin.js/plugin-rss",
@@ -1658,7 +1642,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.41",
+      "version": "1.1.42",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-rss",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1669,7 +1653,7 @@
         "feed",
         "subscription"
       ],
-      "lastUpdate": "2026-12-23T02:51:44.114Z"
+      "lastUpdate": "2026-12-23T08:18:57.347Z"
     },
     {
       "name": "@zhin.js/plugin-runtime",
@@ -1692,7 +1676,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.41",
+      "version": "1.1.42",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-short-url",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1702,7 +1686,7 @@
         "url-shortener",
         "短链接"
       ],
-      "lastUpdate": "2026-12-23T02:53:06.545Z"
+      "lastUpdate": "2026-12-23T08:21:29.918Z"
     },
     {
       "name": "@zhin.js/plugin-test-kit",
@@ -1725,7 +1709,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-text-adventure",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1735,7 +1719,7 @@
         "interactive-fiction",
         "文字冒险"
       ],
-      "lastUpdate": "2026-12-23T03:08:30.899Z"
+      "lastUpdate": "2026-12-23T08:19:33.824Z"
     },
     {
       "name": "@zhin.js/plugin-tic-tac-toe",
@@ -1746,7 +1730,7 @@
       "category": [
         "game"
       ],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-tic-tac-toe",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1756,7 +1740,7 @@
         "board-game",
         "井字棋"
       ],
-      "lastUpdate": "2026-12-23T03:06:38.485Z"
+      "lastUpdate": "2026-12-23T08:20:37.089Z"
     },
     {
       "name": "@zhin.js/plugin-voice",
@@ -1792,7 +1776,7 @@
       "category": [
         "game"
       ],
-      "version": "1.1.59",
+      "version": "1.1.61",
       "npm": "https://www.npmjs.com/package/@zhin.js/plugin-word-riddle",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1802,7 +1786,7 @@
         "word-game",
         "猜谜"
       ],
-      "lastUpdate": "2026-12-23T03:07:01.003Z"
+      "lastUpdate": "2026-12-23T08:18:41.613Z"
     },
     {
       "name": "@zhin.js/process-monitor",
@@ -1811,7 +1795,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.45",
+      "version": "1.1.47",
       "npm": "https://www.npmjs.com/package/@zhin.js/process-monitor",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1822,7 +1806,7 @@
         "uptime",
         "restart"
       ],
-      "lastUpdate": "2026-12-23T02:51:24.096Z"
+      "lastUpdate": "2026-12-23T08:19:08.014Z"
     },
     {
       "name": "@zhin.js/prompt-section",
@@ -1845,12 +1829,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.9.0",
+      "version": "1.9.1",
       "npm": "https://www.npmjs.com/package/@zhin.js/runtime",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:49:51.504Z"
+      "lastUpdate": "2026-12-23T08:17:30.237Z"
     },
     {
       "name": "@zhin.js/scaffold-wizard",
@@ -1950,28 +1934,6 @@
       "lastUpdate": "2026-06-18T17:16:37.859Z"
     },
     {
-      "name": "@zhin.js/service-activity-feedback",
-      "displayName": "service-activity-feedback",
-      "description": "Shows typing, reactions or status messages while the AI is thinking or working, based on each platform's capabilities.",
-      "author": "GitHub Actions",
-      "isOfficial": true,
-      "category": [
-        "service",
-        "ai"
-      ],
-      "version": "1.1.64",
-      "npm": "https://www.npmjs.com/package/@zhin.js/service-activity-feedback",
-      "github": "git+https://github.com/zhinjs/zhin.git",
-      "homepage": "https://github.com/zhinjs/zhin#readme",
-      "tags": [
-        "zhin.js",
-        "typing-indicator",
-        "reactions",
-        "ai-status"
-      ],
-      "lastUpdate": "2026-12-23T02:51:57.527Z"
-    },
-    {
       "name": "@zhin.js/service-typesafe",
       "displayName": "service-typesafe",
       "description": "Connects TypeSafe Choice and Score decision models to the inference runtime.",
@@ -1980,7 +1942,7 @@
       "category": [
         "service"
       ],
-      "version": "1.0.51",
+      "version": "1.0.52",
       "npm": "https://www.npmjs.com/package/@zhin.js/service-typesafe",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1990,7 +1952,7 @@
         "decision-model",
         "inference"
       ],
-      "lastUpdate": "2026-12-23T02:51:26.749Z"
+      "lastUpdate": "2026-12-23T08:18:06.115Z"
     },
     {
       "name": "@zhin.js/skill",
@@ -1999,12 +1961,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.33",
+      "version": "1.1.34",
       "npm": "https://www.npmjs.com/package/@zhin.js/skill",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:21.036Z"
+      "lastUpdate": "2026-12-23T08:15:40.113Z"
     },
     {
       "name": "@zhin.js/speech",
@@ -2049,12 +2011,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.38",
+      "version": "1.1.39",
       "npm": "https://www.npmjs.com/package/@zhin.js/tool",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:52:53.735Z"
+      "lastUpdate": "2026-12-23T08:17:02.527Z"
     },
     {
       "name": "@zhin.js/workroom",
@@ -2072,10 +2034,10 @@
     }
   ],
   "stats": {
-    "total": 112,
-    "official": 112,
-    "adapters": 23,
+    "total": 110,
+    "official": 110,
+    "adapters": 22,
     "community": 0
   },
-  "updatedAt": "2026-12-23T05:37:47.752Z"
+  "updatedAt": "2026-12-24T05:40:31.007Z"
 }
