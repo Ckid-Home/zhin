@@ -3989,6 +3989,12 @@ importers:
       '@zhin.js/command':
         specifier: workspace:^
         version: link:../../../packages/im/command
+      '@zhin.js/components':
+        specifier: workspace:*
+        version: link:../../../packages/toolkit/components
+      '@zhin.js/jsx':
+        specifier: workspace:*
+        version: link:../../../packages/im/jsx
       '@zhin.js/skill':
         specifier: workspace:*
         version: link:../../../packages/im/skill
@@ -4036,9 +4042,18 @@ importers:
 
   plugins/utils/bilibili:
     dependencies:
+      '@zhin.js/components':
+        specifier: workspace:*
+        version: link:../../../packages/toolkit/components
       '@zhin.js/console':
         specifier: workspace:*
         version: link:../../../packages/console/console
+      '@zhin.js/jsx':
+        specifier: workspace:*
+        version: link:../../../packages/im/jsx
+      '@zhin.js/kernel':
+        specifier: workspace:*
+        version: link:../../../packages/im/kernel
       '@zhin.js/skill':
         specifier: workspace:*
         version: link:../../../packages/im/skill
@@ -4399,6 +4414,9 @@ importers:
       '@zhin.js/im':
         specifier: workspace:*
         version: link:../../../packages/im/im
+      '@zhin.js/jsx':
+        specifier: workspace:*
+        version: link:../../../packages/im/jsx
       '@zhin.js/middleware':
         specifier: workspace:^
         version: link:../../../packages/im/middleware

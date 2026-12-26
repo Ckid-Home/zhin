@@ -1,7 +1,15 @@
+import { jsx } from '@zhin.js/jsx';
+import { segment } from 'zhin.js';
+import { resolveLocale } from 'zhin.js/i18n';
 import { defineHandler } from 'zhin.js/handler';
-import { outboundMessageToken } from '@zhin.js/core/runtime';
+import { outboundMessageToken, type Message, type SendContent } from '@zhin.js/core/runtime';
+import { CARD_WIDTH, cardThemeFor } from '../../src/card-layout.js';
+import { buildCheckinHtml, embedAvatar } from '../../src/checkin-card.js';
+import { checkIn } from '../../src/checkin-lib.js';
 import { groupSuiteConfigFor } from '../../src/config.js';
-import { groupSuiteRuntimeStore } from '../../src/runtime-state.js';
+import { messages as t } from '../../src/i18n.js';
+import { groupSuiteRuntimeStore, resolveGroupSuiteRuntime } from '../../src/runtime-state.js';
+import { buildWelcomeHtml, renderWelcomeTextForCard } from '../../src/welcome-card.js';
 import { groupSuiteSendsWelcome } from '../../src/welcome-scope.js';
 import { hintLegacyPlaceholders } from '../../src/welcome-template.js';
 
@@ -40,10 +48,61 @@ export default defineHandler({
     // #1250: the text is an outbound template; the subject member is passed as `sender` data,
     // so the renderer fills `${sender.name}` / `${bot.menu}` / `${command.*}` safely.
     const member = notice.target;
+    let content: SendContent = { type: 'text', data: { text } };
+    if (isJoin && config.welcomeCard) {
+      const locale = resolveLocale((notice as { locale?: string }).locale);
+      const renderedWelcomeText = renderWelcomeTextForCard(text, member);
+      const memberAvatar = (member as { avatar?: string }).avatar;
+      const html = await buildWelcomeHtml(
+        {
+          memberName: member.name || member.id,
+          memberId: member.id,
+          message: renderedWelcomeText,
+        },
+        await embedAvatar(memberAvatar),
+        locale,
+        config.cardSkin,
+      );
+      const handlerCtx = this as Parameters<typeof groupSuiteConfigFor>[0] & {
+        readonly owner: Parameters<typeof resolveGroupSuiteRuntime>[0]['owner'];
+      };
+      content = [
+        segment.html({
+          html,
+          text: renderedWelcomeText,
+          width: CARD_WIDTH,
+          backgroundColor: cardThemeFor(config.cardSkin).palette.canvas,
+          fileName: 'welcome.png',
+        }),
+        jsx('button', {
+          label: t(locale)('welcomeQuickCheckinBtn'),
+          style: 'primary',
+          onClick: async (clickMsg: Message): Promise<SendContent> => {
+            const clickLocale = resolveLocale(clickMsg.locale ?? locale);
+            const clickCfg = groupSuiteConfigFor(handlerCtx, clickMsg);
+            const { text: checkinText, receipt } = await checkIn(
+              { ...clickMsg, locale: clickLocale },
+              clickCfg,
+              resolveGroupSuiteRuntime({ owner: handlerCtx.owner, use: handlerCtx.use as Parameters<typeof resolveGroupSuiteRuntime>[0]['use'] }),
+            );
+            if (!receipt) return checkinText;
+            const checkinHtml = await buildCheckinHtml(receipt, await embedAvatar(receipt.avatar), clickLocale, clickCfg.cardSkin);
+            return segment.html({
+              html: checkinHtml,
+              text: checkinText,
+              width: CARD_WIDTH,
+              backgroundColor: cardThemeFor(clickCfg.cardSkin).palette.canvas,
+              fileName: 'checkin.png',
+            });
+          },
+        }),
+      ];
+    }
+
     const result = await this.use(outboundMessageToken).send({
       requester: this.owner.id,
       conversation: notice.conversation,
-      content: { type: 'text', data: { text } },
+      content,
       incoming: {
         sender: { id: member.id, name: member.name || member.id },
         content: '',

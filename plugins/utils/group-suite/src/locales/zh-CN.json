@@ -146,6 +146,9 @@
     "joinRequestNotice": "📩 收到加群申请 #{id}\n申请人：{user}{comment}\n群主/管理员可点击按钮，或发送「同意入群 {id}」/「拒绝入群 {id} [理由]」审批",
     "joinRequestComment": "验证信息：{comment}",
     "joinRequestApproveBtn": "同意",
-    "joinRequestRejectBtn": "拒绝"
+    "joinRequestRejectBtn": "拒绝",
+    "welcomeCardSubtitle": "欢迎加入本群",
+    "welcomeCardFooter": "点击下方按钮完成今日签到",
+    "welcomeQuickCheckinBtn": "📅 立即签到"
   }
 }

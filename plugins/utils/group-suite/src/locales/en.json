@@ -146,6 +146,9 @@
     "joinRequestNotice": "📩 New group join request #{id}\nApplicant: {user}{comment}\nGroup owner/admins can click a button or run “join approve {id}” / “join reject {id} [reason]”",
     "joinRequestComment": "Note: {comment}",
     "joinRequestApproveBtn": "Approve",
-    "joinRequestRejectBtn": "Reject"
+    "joinRequestRejectBtn": "Reject",
+    "welcomeCardSubtitle": "Welcome to the group",
+    "welcomeCardFooter": "Tap the button below to check in today",
+    "welcomeQuickCheckinBtn": "📅 Check in now"
   }
 }
