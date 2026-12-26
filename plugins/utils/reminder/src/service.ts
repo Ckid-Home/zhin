@@ -151,11 +151,21 @@ export class ReminderService {
     this.#assertLive(actor.locale);
     assertActor(actor);
     await this.ready();
-    const book = await this.#state.update<ReminderBook>(REMINDER_STATE_KEY, current => ({ version: 1,
-      tasks: readBook(current, actor.locale).tasks.map(task => task.id === id && sameActor(task, actor)
-        ? { ...task, status: 'cancelled', ...taskDetail(task.locale, 'userCancelled') } : task),
-    }));
-    return !!book?.tasks.some(task => task.id === id && sameActor(task, actor) && task.status === 'cancelled');
+    let cancelled = false;
+    await this.#state.update<ReminderBook>(REMINDER_STATE_KEY, current => {
+      cancelled = false;
+      return {
+        version: 1,
+        tasks: readBook(current, actor.locale).tasks.map(task => {
+          if (task.id === id && sameActor(task, actor) && (task.status === 'pending' || task.status === 'unknown')) {
+            cancelled = true;
+            return { ...task, status: 'cancelled' as const, ...taskDetail(task.locale, 'userCancelled') };
+          }
+          return task;
+        }),
+      };
+    });
+    return cancelled;
   }
 
   async tick(): Promise<void> {

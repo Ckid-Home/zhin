@@ -9,9 +9,9 @@ export type ReminderRefResolution =
   | { readonly kind: 'found'; readonly task: ReminderTask }
   | { readonly kind: 'error'; readonly message: string };
 
-/** `remind list` numbering: one line block per task, `#1`, `#2`, … in list order. */
+/** `remind list` numbering: one line block per task, `#1 [shortId]`, `#2 [shortId]`, … in list order. */
 export function numberedReminderList(tasks: readonly ReminderTask[], describe: (task: ReminderTask) => string): string {
-  return tasks.map((task, index) => `#${index + 1} ${describe(task)}`).join('\n\n');
+  return tasks.map((task, index) => `#${index + 1} [${task.id.slice(0, 8)}] ${describe(task)}`).join('\n\n');
 }
 
 /**
