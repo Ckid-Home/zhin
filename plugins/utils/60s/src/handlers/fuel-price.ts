@@ -52,10 +52,6 @@ export function formatFuelPriceText(data: FuelPriceData, locale?: Locale): strin
   return lines.join('\n');
 }
 
-export default async function (
-  client: SixtySClient,
-  args: { province?: string },
-  locale?: Locale,
-): Promise<string> {
+export default async function (client: SixtySClient, args: { province?: string }, locale?: Locale): Promise<string> {
   return formatFuelPriceText(await fetchFuelPriceData(client, args, locale), locale);
 }
