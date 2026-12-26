@@ -2572,7 +2572,7 @@ _This Schema declares no fields._
 
 [`plugins/utils/group-suite/schema.json`](https://github.com/zhinjs/zhin/blob/main/plugins/utils/group-suite/schema.json)
 
-> Layered configuration (ADR 0050 / 0055) — Levels: `global`, `adapter`, `endpoint`, `conversation`; global only (other fields can be overridden per adapter / account): `keywordReply`, `teachAllowRegex`, `welcomeConversations`, `ephemeralKeywords`; conversation fields: `welcomeMessage`, `leaveMessage`, `memberNoticeCooldownMs`, `joinRequestApproval`, `joinRequestTtlMs`, `basePointsMin`, `basePointsMax`, `streakBonus`, `streakCap`, `rankSize`, `teachMaxPerGroup`, `teachCooldownMs`, `teachPageSize`, `cardSkin`; in-chat self-service: `welcomeMessage`, `leaveMessage`, `memberNoticeCooldownMs`, `joinRequestApproval`, `rankSize`, `teachCooldownMs`, `teachPageSize`, `cardSkin`
+> Layered configuration (ADR 0050 / 0055) — Levels: `global`, `adapter`, `endpoint`, `conversation`; global only (other fields can be overridden per adapter / account): `keywordReply`, `teachAllowRegex`, `welcomeConversations`, `ephemeralKeywords`; conversation fields: `welcomeMessage`, `welcomeCard`, `leaveMessage`, `memberNoticeCooldownMs`, `joinRequestApproval`, `joinRequestTtlMs`, `basePointsMin`, `basePointsMax`, `streakBonus`, `streakCap`, `rankSize`, `teachMaxPerGroup`, `teachCooldownMs`, `teachPageSize`, `cardSkin`; in-chat self-service: `welcomeMessage`, `welcomeCard`, `leaveMessage`, `memberNoticeCooldownMs`, `joinRequestApproval`, `rankSize`, `teachCooldownMs`, `teachPageSize`, `cardSkin`
 
 | Path | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -2588,6 +2588,7 @@ _This Schema declares no fields._
 | `group-suite.teachAllowRegex` | boolean | no | `false` | Allow regex teach rules (off by default; safe patterns only, ≤200 chars). |
 | `group-suite.teachPageSize` | number | no | `10` | Rules shown per page by teach-list. |
 | `group-suite.welcomeMessage` | string | no | `""` | Group welcome template (empty disables; supports ${sender.name}, ${sender.id}, ${bot.prefix}). |
+| `group-suite.welcomeCard` | boolean | no | `false` | Send a visual welcome card with avatar and a quick check-in button on member join (off by default). |
 | `group-suite.welcomeConversations` | array&lt;object&gt; | no | — | Target groups for welcome messages (omitted=all groups, []=none). |
 | `group-suite.welcomeConversations[].endpoint` | object | yes | — | — |
 | `group-suite.welcomeConversations[].endpoint.adapter` | string | yes | — | — |

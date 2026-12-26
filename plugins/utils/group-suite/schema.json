@@ -11,6 +11,7 @@
     ],
     "conversationFields": [
       "welcomeMessage",
+      "welcomeCard",
       "leaveMessage",
       "memberNoticeCooldownMs",
       "joinRequestApproval",
@@ -27,6 +28,7 @@
     ],
     "selfServiceFields": [
       "welcomeMessage",
+      "welcomeCard",
       "leaveMessage",
       "memberNoticeCooldownMs",
       "joinRequestApproval",
@@ -231,6 +233,21 @@
         },
         "en": {
           "title": "Welcome message"
+        }
+      }
+    },
+    "welcomeCard": {
+      "type": "boolean",
+      "default": false,
+      "description": "Send a visual welcome card image with a quick check-in button instead of plain text.",
+      "x-i18n": {
+        "zh-CN": {
+          "title": "视觉欢迎卡片",
+          "description": "开启后新成员入群发送带头像与快速签到按钮的视觉欢迎卡片（默认关闭，仅发纯文本）"
+        },
+        "en": {
+          "title": "Visual welcome card",
+          "description": "Send a visual welcome card with avatar and a quick check-in button on member join (off by default)."
         }
       }
     },

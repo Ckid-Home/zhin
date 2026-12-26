@@ -2572,7 +2572,7 @@ _该 Schema 没有声明字段。_
 
 [`plugins/utils/group-suite/schema.json`](https://github.com/zhinjs/zhin/blob/main/plugins/utils/group-suite/schema.json)
 
-> 分层配置（ADR 0050 / 0055） — 层级: `global`、`adapter`、`endpoint`、`conversation`；仅全局（其余字段可在适配器 / 账号层覆盖）: `keywordReply`、`teachAllowRegex`、`welcomeConversations`、`ephemeralKeywords`；会话层字段: `welcomeMessage`、`leaveMessage`、`memberNoticeCooldownMs`、`joinRequestApproval`、`joinRequestTtlMs`、`basePointsMin`、`basePointsMax`、`streakBonus`、`streakCap`、`rankSize`、`teachMaxPerGroup`、`teachCooldownMs`、`teachPageSize`、`cardSkin`；群内自助: `welcomeMessage`、`leaveMessage`、`memberNoticeCooldownMs`、`joinRequestApproval`、`rankSize`、`teachCooldownMs`、`teachPageSize`、`cardSkin`
+> 分层配置（ADR 0050 / 0055） — 层级: `global`、`adapter`、`endpoint`、`conversation`；仅全局（其余字段可在适配器 / 账号层覆盖）: `keywordReply`、`teachAllowRegex`、`welcomeConversations`、`ephemeralKeywords`；会话层字段: `welcomeMessage`、`welcomeCard`、`leaveMessage`、`memberNoticeCooldownMs`、`joinRequestApproval`、`joinRequestTtlMs`、`basePointsMin`、`basePointsMax`、`streakBonus`、`streakCap`、`rankSize`、`teachMaxPerGroup`、`teachCooldownMs`、`teachPageSize`、`cardSkin`；群内自助: `welcomeMessage`、`welcomeCard`、`leaveMessage`、`memberNoticeCooldownMs`、`joinRequestApproval`、`rankSize`、`teachCooldownMs`、`teachPageSize`、`cardSkin`
 
 | 路径 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -2588,6 +2588,7 @@ _该 Schema 没有声明字段。_
 | `group-suite.teachAllowRegex` | boolean | 否 | `false` | 允许成员添加正则问答（默认关闭；仅接受安全正则，限 200 字内消息） |
 | `group-suite.teachPageSize` | number | 否 | `10` | teach-list 每页显示的问答条数 |
 | `group-suite.welcomeMessage` | string | 否 | `""` | 新成员入群欢迎模板（留空关闭；支持 ${sender.name}、${sender.id}、${bot.prefix}） |
+| `group-suite.welcomeCard` | boolean | 否 | `false` | 开启后新成员入群发送带头像与快速签到按钮的视觉欢迎卡片（默认关闭，仅发纯文本） |
 | `group-suite.welcomeConversations` | array&lt;object&gt; | 否 | — | 发送欢迎语的群名单（不填为全部群，[] 为不发送） |
 | `group-suite.welcomeConversations[].endpoint` | object | 是 | — | — |
 | `group-suite.welcomeConversations[].endpoint.adapter` | string | 是 | — | — |
