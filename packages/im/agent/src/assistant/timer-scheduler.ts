@@ -36,7 +36,9 @@ import type {
   ScheduleObservationOwner,
   ScheduleRunContext,
 } from '../schedule-domain/execution-history.js';
-import type { TaskExecutionResult } from '../task-executor.js';
+import type { TaskExecutionResult, TaskExecutor } from '../task-executor.js';
+import type { ScheduleAuditRecord } from '../schedule-domain/audit-logger.js';
+import type { ScheduleInvocationContext } from './schedule-job-service.js';
 import type { ScheduleJobStore } from './job-store.js';
 import type { ScheduleJob, ScheduleJobState, ScheduleJobUpdate, JobSchedule } from './types.js';
 import { DEFAULT_HEARTBEAT_PROMPT } from './profile-types.js';
@@ -261,9 +263,50 @@ export interface TimerDueHandler {
   ): Promise<TaskExecutionResult>;
 }
 
+/** Delivery preview returned by {@link TimerScheduler.dryRunJob} without sending anything. */
+export interface ScheduleDryRunDeliveryPreview {
+  readonly channel: ScheduleJob['notify']['channel'];
+  readonly target?: string;
+  readonly wouldSend: false;
+}
+
+/** Non-mutating, non-delivering preview result returned by {@link TimerScheduler.dryRunJob}. */
+export interface ScheduleDryRunResult {
+  readonly ok: boolean;
+  readonly dryRun: true;
+  readonly text?: string;
+  readonly status?: TaskExecutionResult['status'];
+  readonly error?: string;
+  readonly toolCalls?: readonly string[];
+  readonly unattendedApproval?: ScheduleAuditRecord['unattendedApproval'];
+  readonly previewOnly?: true;
+  readonly deliveryPreview?: ScheduleDryRunDeliveryPreview;
+}
+
+function describeDryRunDeliveryPreview(notify: ScheduleJob['notify']): ScheduleDryRunDeliveryPreview {
+  if (notify.channel === 'im') {
+    const { platform, endpointKey, kind, sceneId } = notify.target.scene;
+    return {
+      channel: 'im',
+      target: `${platform}:${endpointKey}:${kind}:${sceneId}`,
+      wouldSend: false,
+    };
+  }
+  if (notify.channel === 'ha') {
+    return {
+      channel: 'ha',
+      target: notify.target ? `${notify.service}:${notify.target}` : notify.service,
+      wouldSend: false,
+    };
+  }
+  return { channel: notify.channel, wouldSend: false };
+}
+
 export interface TimerSchedulerOptions {
   store: ScheduleJobStore;
   due: TimerDueHandler;
+  /** Optional TaskExecutor used for safe non-delivering dry-run previews of agent/heartbeat jobs. */
+  executor?: Pick<TaskExecutor, 'execute'>;
   /** Retry / concurrency defaults (internal; `assistant.queue` config is rejected at startup). */
   queue?: AssistantQueueConfig;
   history?: ScheduleHistoryObserver;
@@ -289,6 +332,7 @@ export class TimerScheduler {
   readonly #scheduler = new ScheduleEngine();
   private store: ScheduleJobStore;
   private due: TimerDueHandler;
+  private executor?: Pick<TaskExecutor, 'execute'>;
   private disposes = new Map<string, () => void>();
   readonly #unschedulable = new Map<string, UnschedulableJob>();
   private notifyOnFailure: boolean;
@@ -317,6 +361,7 @@ export class TimerScheduler {
   constructor(options: TimerSchedulerOptions) {
     this.store = options.store;
     this.due = options.due;
+    this.executor = options.executor;
     this.notifyOnFailure = options.notifyOnFailure === true;
     this.router = options.router;
     this.defaultNotify = options.defaultNotify;
@@ -471,6 +516,118 @@ export class TimerScheduler {
       logger.warn(`Manual schedule run failed for ${jobId}: ${error instanceof Error ? error.message : String(error)}`);
     });
     return { ok: true, runId };
+  }
+
+  /**
+   * Executes a non-mutating, non-delivering dry-run preview of a job.
+   * Never mutates `job.state`, `nextRunAtMs`, retries, or `deleteAfterRun`, and never delivers.
+   */
+  async dryRunJob(jobId: string): Promise<ScheduleDryRunResult> {
+    const job = await this.store.getJob(jobId);
+    if (!job) {
+      return { ok: false, dryRun: true, error: `任务不存在: ${jobId}` };
+    }
+    const effectiveNotify = resolveEffectiveNotify(job.notify, this.defaultNotify);
+    const deliveryPreview = describeDryRunDeliveryPreview(effectiveNotify);
+
+    if (job.action.kind === 'template') {
+      return {
+        ok: true,
+        dryRun: true,
+        text: job.action.template,
+        status: 'succeeded',
+        deliveryPreview,
+      };
+    }
+
+    if (job.action.kind === 'webhook') {
+      return {
+        ok: true,
+        dryRun: true,
+        previewOnly: true,
+        text: `[dry-run] webhook ${job.action.method ?? 'POST'} ${job.action.url}`,
+        deliveryPreview,
+      };
+    }
+
+    if (job.action.kind === 'tool') {
+      return {
+        ok: true,
+        dryRun: true,
+        previewOnly: true,
+        text: `[dry-run] tool ${job.action.tool}`,
+        deliveryPreview,
+      };
+    }
+
+    if (job.action.kind !== 'agent' && job.action.kind !== 'heartbeat') {
+      return {
+        ok: false,
+        dryRun: true,
+        error: `任务类型不支持演练: ${jobId}`,
+        deliveryPreview,
+      };
+    }
+
+    if (!this.executor) {
+      return {
+        ok: false,
+        dryRun: true,
+        error: '未配置任务执行器，无法演练任务',
+        deliveryPreview,
+      };
+    }
+
+    const previewJob: ScheduleJob = {
+      ...structuredClone(job),
+      notify: { channel: 'silent' },
+    };
+    const previewSource: ScheduleInvocationContext = {
+      origin: { kind: 'schedule', jobId: job.id },
+      principal: {
+        subjectId: job.createdBy?.userId ?? 'schedule',
+        ...(job.createdBy?.name ? { displayName: job.createdBy.name } : {}),
+        roles: [...(job.createdBy?.roles ?? [])],
+      },
+      sessionKey: `schedule:dry-run:${job.id}`,
+      locale: resolveLocale(job.locale),
+    };
+
+    try {
+      const result = await this.executor.execute(previewJob, { previewSource });
+      return {
+        ok: result.success,
+        dryRun: true,
+        text: result.responseText || result.output,
+        status: result.status,
+        ...(result.error ? { error: result.error } : {}),
+        toolCalls: [...result.toolsUsed],
+        ...(result.audit.unattendedApproval ? { unattendedApproval: result.audit.unattendedApproval } : {}),
+        deliveryPreview,
+      };
+    } catch (cause) {
+      if (cause instanceof ScheduleAttemptFailure && cause.result) {
+        const result = cause.result;
+        return {
+          ok: false,
+          dryRun: true,
+          text: result.responseText || result.output,
+          status: result.status ?? 'failed',
+          error: result.error ?? (cause instanceof Error ? cause.message : String(cause)),
+          toolCalls: [...result.toolsUsed],
+          ...(result.audit.unattendedApproval ? { unattendedApproval: result.audit.unattendedApproval } : {}),
+          deliveryPreview,
+        };
+      }
+      return {
+        ok: false,
+        dryRun: true,
+        status: 'failed',
+        error: cause instanceof Error ? cause.message : String(cause),
+        toolCalls: [],
+        deliveryPreview,
+      };
+    }
   }
 
   /** Jobs with an automatic retry pending after a transient model failure (#1250 b40). */

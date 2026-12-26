@@ -10,6 +10,13 @@ export const WIZARD_MESSAGES = {
   "模型支持工具调用？": {"zh-CN": "模型支持工具调用？", "en": "Does this model support tool calling?"},
   "模型支持流式输出？": {"zh-CN": "模型支持流式输出？", "en": "Does this model support streaming?"},
   "模型支持的输入类型：": {"zh-CN": "模型支持的输入类型：", "en": "Supported model inputs:"},
+  "自定义触发/安全/MCP? (y/N)": {"zh-CN": "自定义触发/安全/MCP? (y/N)", "en": "Customize triggers / safety / MCP? (y/N)"},
+  "连通性检测通过": {"zh-CN": "连通性检测通过", "en": "Connectivity check passed"},
+  "连通性检测未通过": {"zh-CN": "连通性检测未通过", "en": "Connectivity check failed"},
+  "连通性检测失败，如何继续？": {"zh-CN": "连通性检测失败，如何继续？", "en": "Connectivity check failed. How would you like to proceed?"},
+  "继续保存配置（稍后排查）": {"zh-CN": "继续保存配置（稍后排查）", "en": "Continue and save config (troubleshoot later)"},
+  "重新输入并重试": {"zh-CN": "重新输入并重试", "en": "Re-enter and retry"},
+  "已跳过连通性检测；将在 .env 中写入占位符": {"zh-CN": "已跳过连通性检测；将在 .env 中写入占位符", "en": "Skipped connectivity check; will write placeholder to .env:"},
 
   "IMAP 服务器:": {
     "zh-CN": "IMAP 服务器:",

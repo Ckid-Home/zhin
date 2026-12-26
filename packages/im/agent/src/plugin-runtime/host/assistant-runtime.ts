@@ -157,6 +157,7 @@ export function createAssistantScheduleRuntime(
       executor,
       creatorRoles: source => im.permissionHost.currentSenderRoles(source),
     }),
+    executor,
     history,
     notifyOnFailure: defaults.notifyOnFailure,
     router: notificationRouter,
@@ -229,6 +230,7 @@ export function createAssistantScheduleRuntime(
         setAgent: (id, agent) => timerScheduler.setJobAgent(id, agent),
         update: (id, update) => timerScheduler.updateJob(id, update),
         runNow: (id) => timerScheduler.triggerJob(id),
+        dryRun: (id) => timerScheduler.dryRunJob(id),
         defaultImNotify: () => {
           const fallback = defaultNotify?.channel === 'im' ? defaultNotify
             : profileDefaultNotify?.channel === 'im' ? profileDefaultNotify : undefined;
