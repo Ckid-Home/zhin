@@ -38,12 +38,14 @@ export {
   adapterDocsUrl,
 } from './adapter-configurers.js';
 
-export type { AISetupConfig } from './ai.js';
+export type { AISetupConfig, AIProbeInput, AIProbeResult } from './ai.js';
 export {
   configureAI,
   generateAIEnvVars,
   generateAIConfigYaml,
   generateAIConfigJSON,
+  providerEnvVarFor,
+  probeAIProviderConnectivity,
   RECOMMENDED_AI_DEFAULTS,
 } from './ai.js';
 

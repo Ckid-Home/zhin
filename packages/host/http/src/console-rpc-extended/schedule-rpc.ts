@@ -930,14 +930,21 @@ export async function updateSchedule(
   }
 }
 
-/** `schedule:run`: triggers an immediate one-off run of a persistent job. */
+/** `schedule:run`: triggers an immediate one-off run (or non-delivering dry-run preview) of a persistent job. */
 export async function runScheduleNow(
   d: Record<string, unknown>,
   ctx: ConsoleRpcExtendedCtx,
 ): Promise<ExtendedRpcResult> {
   const engine = ctx.resolveScheduleEngine?.();
   if (!engine) return { error: CRON_NOT_WIRED };
-  if (!engine.runJob) return { error: '运行中的 Agent 包不支持立即执行任务', data: { code: 'unsupported' } };
+  const dryRun = d.dryRun === true;
+  if (dryRun) {
+    if (!engine.dryRunJob) {
+      return { error: '当前 Host 暂不支持定时任务试运行预览', data: { code: 'unsupported' } };
+    }
+  } else if (!engine.runJob) {
+    return { error: '运行中的 Agent 包不支持立即执行任务', data: { code: 'unsupported' } };
+  }
   const id = String(d.id ?? '').trim();
   if (!id) return { error: 'id is required' };
   try {
@@ -946,7 +953,33 @@ export async function runScheduleNow(
     const notify = existing.notify as { channel?: unknown; target?: unknown } | undefined;
     const forbidden = deliveryForbidden(notify?.channel === 'im' ? notify.target : undefined, ctx);
     if (forbidden) return forbidden;
-    const result = await engine.runJob(id);
+    if (dryRun) {
+      const startedAt = Date.now();
+      const result = await engine.dryRunJob!(id);
+      const durationMs = typeof result.durationMs === 'number'
+        ? result.durationMs
+        : Math.max(0, Date.now() - startedAt);
+      if (!result.ok) {
+        return { error: result.error ?? `任务试运行失败: ${id}` };
+      }
+      const toolCalls = [...(result.toolCalls ?? [])];
+      return {
+        data: {
+          success: true,
+          id,
+          dryRun: true,
+          text: result.text ?? '',
+          toolCalls,
+          resolvedTools: toolCalls,
+          ...(result.unattendedApproval !== undefined ? { unattendedApproval: result.unattendedApproval } : {}),
+          ...(result.deliveryPreview !== undefined ? { deliveryPreview: result.deliveryPreview } : {}),
+          ...(result.previewOnly !== undefined ? { previewOnly: result.previewOnly } : {}),
+          ...(result.status !== undefined ? { status: result.status } : {}),
+          durationMs,
+        },
+      };
+    }
+    const result = await engine.runJob!(id);
     if (typeof result === 'boolean') {
       return result ? { data: { success: true, id } } : { error: `任务执行触发失败: ${id}` };
     }
