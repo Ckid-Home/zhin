@@ -158,6 +158,33 @@ export class ReminderService {
     return !!book?.tasks.some(task => task.id === id && sameActor(task, actor) && task.status === 'cancelled');
   }
 
+  /** Postpones a pending reminder owned by `actor` by `delayMs` milliseconds. */
+  async snooze(actor: ReminderActor, id: string, delayMs: number): Promise<ReminderTask | null> {
+    this.#assertLive(actor.locale);
+    assertActor(actor);
+    await this.ready();
+    const now = Date.now();
+    const locale = resolveLocale(actor.locale);
+    if (!Number.isSafeInteger(delayMs) || delayMs < 1000 || delayMs > MAX_DELAY_SECONDS * 1000) {
+      throw new ReminderInputError(t(locale)('futureRequired'));
+    }
+    let updated: ReminderTask | null = null;
+    await this.#state.update<ReminderBook>(REMINDER_STATE_KEY, current => ({
+      version: 1,
+      tasks: readBook(current, locale).tasks.map(task => {
+        if (task.id !== id || !sameActor(task, actor) || task.status !== 'pending') return task;
+        const nextRunAt = Math.max(task.nextRunAt, now) + delayMs;
+        if (!Number.isSafeInteger(nextRunAt) || nextRunAt - now > MAX_DELAY_SECONDS * 1000) {
+          throw new ReminderInputError(t(locale)('futureRequired'));
+        }
+        const { detailKey: _detailKey, failureCode: _failureCode, ...rest } = task;
+        updated = { ...rest, detail: '', nextRunAt };
+        return updated;
+      }),
+    }));
+    return updated;
+  }
+
   async tick(): Promise<void> {
     if (this.#working || this.#stopped) return;
     this.#working = true;
