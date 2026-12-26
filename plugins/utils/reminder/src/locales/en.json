@@ -91,7 +91,12 @@
     "days": "{count} d",
     "hours": "{count} h",
     "minutes": "{count} min",
-    "seconds": "{count} s"
+    "seconds": "{count} s",
+    "snooze10mBtn": "{prefix}Snooze 10m",
+    "cancelBtn": "{prefix}Cancel",
+    "notOwner": "You can only manage your own reminders",
+    "snoozed": "⏰ Snoozed by {minutes} minutes. Next run: {time} ({timezone})",
+    "cannotSnooze": "This reminder has ended or is in progress and cannot be snoozed"
   },
   "admin": {
     "invalidTarget": "Provide a complete valid account, conversation, parent container and thread.",

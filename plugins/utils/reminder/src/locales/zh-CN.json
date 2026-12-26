@@ -91,7 +91,12 @@
     "days": "{count} 天",
     "hours": "{count} 小时",
     "minutes": "{count} 分钟",
-    "seconds": "{count} 秒"
+    "seconds": "{count} 秒",
+    "snooze10mBtn": "{prefix}延后10分钟",
+    "cancelBtn": "{prefix}取消",
+    "notOwner": "只能操作自己创建的提醒",
+    "snoozed": "⏰ 已延后 {minutes} 分钟，下次提醒：{time} ({timezone})",
+    "cannotSnooze": "该提醒已结束或投递中，无法延后"
   },
   "admin": {
     "invalidTarget": "请提供完整有效的目标账号、会话、父容器和线程",

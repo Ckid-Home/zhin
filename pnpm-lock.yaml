@@ -4276,6 +4276,9 @@ importers:
       '@zhin.js/command':
         specifier: workspace:^
         version: link:../../../packages/im/command
+      '@zhin.js/components':
+        specifier: workspace:*
+        version: link:../../../packages/toolkit/components
       '@zhin.js/console':
         specifier: workspace:*
         version: link:../../../packages/console/console
