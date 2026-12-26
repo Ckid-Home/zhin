@@ -98,6 +98,14 @@ export function imNotifyToSendOptions(notify: ImJobNotify, content: string, loca
   return { ...sceneRefToSendOptions(notify.target, content), ...(locale ? { locale } : {}) };
 }
 
+/** A log-safe description of a notice target: routing kind and masked conversation id, no content. */
+export function describeNotifyTarget(notify: JobNotify): string {
+  if (notify.channel !== 'im') return notify.channel === 'ha' ? `ha:${notify.service}` : notify.channel;
+  const scene = notify.target.scene;
+  const id = scene.sceneId ? `${String(scene.sceneId).slice(0, 2)}***` : '-';
+  return `im:${scene.platform || '-'}/${scene.endpointKey || '-'}/${scene.kind || '-'}:${id}`;
+}
+
 export function createNotificationRouter(deps: NotificationRouterDeps) {
   async function deliverIm(notify: ImJobNotify, content: string, source?: string, locale?: Locale, template?: boolean): Promise<DeliverResult> {
     const scene = notify.target.scene;

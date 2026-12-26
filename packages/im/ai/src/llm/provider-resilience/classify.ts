@@ -114,6 +114,8 @@ export const DEFAULT_PROVIDER_RESILIENCE: Readonly<
 export type ProviderResilienceEvent =
   | Readonly<{
       type: "retry";
+      /** Actual provider alias/service when emitted by a fallback candidate. */
+      provider?: string;
       model: string;
       attempt: number;
       kind: ProviderErrorKind;
@@ -123,6 +125,8 @@ export type ProviderResilienceEvent =
   /** One attempt hit a timeout (logged by the owner with its turn / purpose context). */
   | Readonly<{
       type: "timeout";
+      /** Actual provider alias/service when emitted by a fallback candidate. */
+      provider?: string;
       model: string;
       attempt: number;
       phase: "first_response" | "request";
@@ -130,6 +134,8 @@ export type ProviderResilienceEvent =
     }>
   | Readonly<{
       type: "give_up";
+      /** Actual provider alias/service when emitted by a fallback candidate. */
+      provider?: string;
       model: string;
       kind: ProviderErrorKind;
       error: string;
@@ -137,6 +143,8 @@ export type ProviderResilienceEvent =
   /** The model refused on content grounds; the refusal is passed to the user as-is. */
   | Readonly<{
       type: "refused";
+      /** Actual provider alias/service when emitted by a fallback candidate. */
+      provider?: string;
       model: string;
       kind: "safety_block";
       error: string;
@@ -239,12 +247,32 @@ export class FirstResponseTimeoutError extends Error {
   }
 }
 
+/** Internal resilience context attached to a per-attempt signal so fallback ports can take over with a fresh timeout budget. */
+export interface AttemptResilienceContext {
+  readonly callerSignal: AbortSignal | undefined;
+  readonly cancelAttemptTimers: () => void;
+  readonly timers: {
+    setTimeout(fn: () => void, ms: number): unknown;
+    clearTimeout(handle: unknown): void;
+  };
+  readonly config: Readonly<Required<ProviderResilienceConfig>>;
+  readonly onEvent?: (event: ProviderResilienceEvent) => void;
+}
+
 /** Maps a resilience per-attempt signal back to the caller's original signal without polluting `StreamOptions`. */
 export const ATTEMPT_CALLER_SIGNALS = new WeakMap<AbortSignal, AbortSignal | undefined>();
+
+/** Maps a resilience per-attempt signal to its attempt context so fallback candidates can cancel primary timers and run on a fresh budget. */
+export const ATTEMPT_RESILIENCE_CONTEXTS = new WeakMap<AbortSignal, AttemptResilienceContext>();
 
 /** Returns the caller's original signal for a per-attempt signal created by `createResilientCompletionPort`. */
 export function callerSignalForAttempt(signal: AbortSignal | undefined): AbortSignal | undefined {
   return signal ? ATTEMPT_CALLER_SIGNALS.get(signal) : undefined;
+}
+
+/** Whether `signal` is a per-attempt signal created by `createResilientCompletionPort`. */
+export function hasAttemptResilienceContext(signal: AbortSignal | undefined): boolean {
+  return signal ? ATTEMPT_RESILIENCE_CONTEXTS.has(signal) : false;
 }
 
 const NETWORK_CODES = new Set([
