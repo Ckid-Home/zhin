@@ -42,7 +42,7 @@ import type { ScheduleJob, ScheduleJobState, ScheduleJobUpdate, JobSchedule } fr
 import { DEFAULT_HEARTBEAT_PROMPT } from './profile-types.js';
 import { scheduleEveryMsError } from './schedule-limits.js';
 import { ScheduleJobAgentError, profileJobAgentMessage } from './schedule-agent.js';
-import { type DeliverResult, type NotificationRouter, parseJobNotify, resolveEffectiveNotify } from './notification-router.js';
+import { describeNotifyTarget, type DeliverResult, type NotificationRouter, parseJobNotify, resolveEffectiveNotify } from './notification-router.js';
 import { type AssistantQueueConfig, resolveAssistantQueueConfig } from './config.js';
 import { SCHEDULE_MODEL_RETRY_DELAYS_MS, scheduleModelFailureNotice } from './schedule-model-failure.js';
 import {
@@ -84,12 +84,13 @@ function withFailureNoticeNote(lastError: string | undefined, kind: keyof typeof
   return `${head ? `${head}；` : ''}${note}${pending ? pending[0] : ''}`;
 }
 
-/** A log-safe description of a notice target: routing kind and masked conversation id, no content. */
-export function describeNotifyTarget(notify: ScheduleJob['notify']): string {
-  if (notify.channel !== 'im') return notify.channel === 'ha' ? `ha:${notify.service}` : notify.channel;
-  const scene = notify.target.scene;
-  const id = scene.sceneId ? `${String(scene.sceneId).slice(0, 2)}***` : '-';
-  return `im:${scene.platform || '-'}/${scene.endpointKey || '-'}/${scene.kind || '-'}:${id}`;
+export { describeNotifyTarget };
+
+/** Format a schedule delivery failure (`failed` / `not_sent`) for `lastError` and failure notices. */
+function formatDeliveryFailureReason(delivery: NonNullable<TaskExecutionResult['delivery']>): string {
+  const detail = delivery.message ? redactSecretText(delivery.message.replace(/\s+/g, ' ').trim()) : '';
+  const bounded = detail.length > 200 ? `${detail.slice(0, 200)}…` : detail;
+  return bounded ? `消息投递失败（${delivery.status}: ${bounded}）` : `消息投递失败（${delivery.status}）`;
 }
 
 /** How a failure notice ended when it was not plainly sent (#1250 b111). */
@@ -528,6 +529,8 @@ export class TimerScheduler {
     });
 
     const modelFailure = result.success ? undefined : result.modelFailure;
+    const deliveryFailed = result.success && (result.delivery?.status === 'failed' || result.delivery?.status === 'not_sent');
+    const deliveryError = deliveryFailed && result.delivery ? formatDeliveryFailureReason(result.delivery) : undefined;
     // The run's own state writes, under the job's lock (#1250 b90 review): a change made in between
     // waits for them, or is read by them, never half of each.
     const { retryInMs, lastExecutedAt: ranAt } = await this.#withJobLock(jobId, async () => {
@@ -551,10 +554,14 @@ export class TimerScheduler {
       // Paused or removed while it ran: no longer registered, so no next run.
       const regularNext = this.#trackNextRun({ ...current, enabled: registered, state: { ...current.state, lastExecutedAt } });
       const nextRunAtMs = retryAt !== undefined && (regularNext === undefined || retryAt < regularNext) ? retryAt : regularNext;
-      const lastError = !result.success || result.status === 'degraded'
+      const lastError = !result.success || result.status === 'degraded' || deliveryFailed
         ? retryInMs !== undefined
           ? `${result.error ?? 'unknown error'}${pendingModelRetryNote(retryInMs, retried + 1)}`
-          : modelFailure && retried > 0 ? `${result.error ?? 'unknown error'}；已自动重试 ${retried} 次，不再重试` : result.error
+          : modelFailure && retried > 0
+            ? `${result.error ?? 'unknown error'}；已自动重试 ${retried} 次，不再重试`
+            : result.error && deliveryError
+              ? `${result.error}；${deliveryError}`
+              : result.error ?? deliveryError
         : undefined;
       if (retryInMs !== undefined) {
         logger.warn(formatCompact({ op: 'schedule_model_retry', job: jobId, kind: modelFailure!.kind,
@@ -572,8 +579,9 @@ export class TimerScheduler {
 
       await this.store.updateJobState(jobId, {
         lastExecutedAt,
-        // #1250 b33: a run that finished without doing what was asked is `degraded`, with its cause.
-        lastStatus: !result.success ? 'error' : result.status === 'degraded' ? 'degraded' : 'ok',
+        // #1250 b33: a run that finished without doing what was asked (including failed/not_sent
+        // delivery) is `degraded`, with its cause, never silently marked `ok`.
+        lastStatus: !result.success ? 'error' : (result.status === 'degraded' || deliveryFailed) ? 'degraded' : 'ok',
         lastError,
         nextRunAtMs,
         retryCount: retryInMs !== undefined ? retried + 1 : !result.success && retried > 0 ? retried : undefined,
@@ -603,9 +611,10 @@ export class TimerScheduler {
         });
         await this.#deliverFailureNotice(job, notify, content, ranAt);
       }
-    } else if ((!result.success || (degraded && !alreadyExplained)) && notifyFailures) {
+    } else if ((!result.success || (degraded && !alreadyExplained) || deliveryFailed) && notifyFailures) {
       if (deliverable) {
-        const msg = messages(job.locale)(degraded ? 'degraded' : 'failed', { label: job.label || jobId, error: result.error || 'unknown error' });
+        const failureError = result.error || deliveryError || 'unknown error';
+        const msg = messages(job.locale)(degraded || deliveryFailed ? 'degraded' : 'failed', { label: job.label || jobId, error: failureError });
         await this.#deliverFailureNotice(job, notify, msg, ranAt);
       }
     }
