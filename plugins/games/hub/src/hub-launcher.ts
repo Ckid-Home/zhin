@@ -1,6 +1,7 @@
 import { Fragment, jsx, type JSXElement } from 'zhin.js/jsx';
 import { commandFeatureId, type CommandMessage } from 'zhin.js/command';
 import type { SendContent } from '@zhin.js/core/runtime';
+import type { FeatureId } from '@zhin.js/kernel';
 import { createTranslator, resolveLocale, type Locale } from 'zhin.js/i18n';
 import type { GameCommandFormatter, GameIndex } from './kit/game-index.js';
 import localeZhCN from './locales/zh-CN.json' with { type: 'json' };
@@ -22,7 +23,7 @@ interface CommandDispatcherLike {
 }
 
 function resolveCommandDispatcher(
-  project?: <T>(feature: unknown) => T,
+  project?: <T>(feature: FeatureId) => T,
 ): CommandDispatcherLike | undefined {
   if (!project) return undefined;
   try {
@@ -50,7 +51,7 @@ export function buildGameHubListing(
   options: {
     readonly locale: Locale;
     readonly formatCommand?: GameCommandFormatter;
-    readonly project?: <T>(feature: unknown) => T;
+    readonly project?: <T>(feature: FeatureId) => T;
   },
 ): SendContent {
   const { locale, formatCommand, project } = options;
