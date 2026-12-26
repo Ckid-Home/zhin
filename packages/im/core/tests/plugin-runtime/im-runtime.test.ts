@@ -2306,8 +2306,24 @@ describe('IM Runtime', () => {
       expect(fixture.im.endpoints.get(row.endpoint.adapter, row.endpoint.id)).toMatchObject({ pendingLogin: true });
       flow.online();
       await answer;
-      expect(fixture.im.endpoints.list()[0]).toMatchObject({ pendingLogin: false });
+      expect(fixture.im.endpoints.list()[0]).toMatchObject({ pendingLogin: false, loginFlowState: 'online' });
       expect(fixture.im.endpoints.list()[0]!.loginStep).toBeUndefined();
+      // Failed or expired interactive login flows force phase to 'offline' instead of 'reconnecting'.
+      const failedFlow = fixture.im.loginAssist.beginFlow({
+        adapter: row.adapter, endpointKey: 'inline-account', owner: {},
+        endpointIdentity: { canonicalId: row.id, instanceId: 'i', epoch: 1, incarnationId: 'x' },
+      });
+      failedFlow.fail('network', '重试耗尽');
+      const describe = fixture.adapters.describe.bind(fixture.adapters);
+      const spy = vi.spyOn(fixture.adapters, 'describe').mockImplementation(() => describe().map(item => ({
+        ...item, connected: false, status: 'offline' as const, phase: 'reconnecting' as const, transportState: 'reconnecting' as const,
+      })));
+      try {
+        expect(fixture.im.endpoints.list()[0]).toMatchObject({ phase: 'offline', loginFlowState: 'failed', pendingLogin: false });
+        expect(fixture.im.endpoints.get(row.endpoint.adapter, row.endpoint.id)).toMatchObject({ phase: 'offline', loginFlowState: 'failed' });
+      } finally {
+        spy.mockRestore();
+      }
       await expect(fixture.im.endpoints.withLogin(row.endpoint.adapter, row.endpoint.id, login => login)).resolves.toEqual({});
     } finally { await fixture.adapters.stop(); await fixture.store.close(); }
   });

@@ -306,7 +306,40 @@ describe('persistent reminder through real Runtime discovery', () => {
       expect(f.send).toHaveBeenCalledWith(target, reminderNotification('⏰ 提醒：hello world', { target: 'alice' }), childPluginId(rootPluginId(), 'alpha'), { locale: 'zh-CN' });
       await Promise.all([...f.active].map(job => job.execute()));
       expect(f.send).toHaveBeenCalledTimes(1);
-      expect(await f.command('a remind list')).toContain('已完成');
+      const listAfterDelivery = String(await f.command('a remind list'));
+      expect(listAfterDelivery).toContain('已完成');
+      expect(listAfterDelivery).toContain(`[${task.id.slice(0, 8)}]`);
+      // Cancelling an already-delivered reminder must return false and preserve 'delivered' status.
+      expect(await f.service('alpha').cancel({ senderId: 'alice', target }, task.id)).toBe(false);
+      expect((await f.service('alpha').list({ senderId: 'alice', target })).find(item => item.id === task.id)!.status).toBe('delivered');
+    } finally { await f.runtime.stop(); await f.db.stop(); }
+  });
+
+  it.skipIf(!sqliteAvailable)('does not overwrite delivered, failed, or already-cancelled reminders on cancel()', async () => {
+    const f = await fixture();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(1_800_000_000_000);
+    try {
+      await f.runtime.start();
+      const actor = { senderId: 'alice', target };
+      const svc = f.service('alpha');
+      const delivered = await svc.add(actor, 'already-delivered', Date.now() + 1_000, null);
+      const failed = await svc.add(actor, 'already-failed', Date.now() + 1_000, null);
+      const cancelled = await svc.add(actor, 'already-cancelled', Date.now() + 60_000, null);
+      expect(await svc.cancel(actor, cancelled.id)).toBe(true);
+      // Cancelling an already-cancelled reminder returns false.
+      expect(await svc.cancel(actor, cancelled.id)).toBe(false);
+
+      f.send.mockResolvedValueOnce('msg-1');
+      f.send.mockRejectedValueOnce(new EndpointDeliveryError('rejected', 'not sent', 'rejected'));
+      clock.mockReturnValue(Date.now() + 1_000);
+      await f.jobs[0]!.execute();
+
+      expect(await svc.cancel(actor, delivered.id)).toBe(false);
+      expect(await svc.cancel(actor, failed.id)).toBe(false);
+      const tasks = await svc.list(actor);
+      expect(tasks.find(t => t.id === delivered.id)!.status).toBe('delivered');
+      expect(tasks.find(t => t.id === failed.id)!.status).toBe('failed');
+      expect(tasks.find(t => t.id === cancelled.id)!.status).toBe('cancelled');
     } finally { await f.runtime.stop(); await f.db.stop(); }
   });
 

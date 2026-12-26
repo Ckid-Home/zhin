@@ -7,8 +7,8 @@ const tasks = [task('a1b2c3d4-0000-4000-8000-000000000001', '喝水'), task('a1b
   task('9f8e7d6c-0000-4000-8000-000000000003', '交周报')];
 
 describe('reminder references (#1250)', () => {
-  it('numbers remind list entries', () => {
-    expect(numberedReminderList(tasks.slice(0, 2), item => item.text)).toBe('#1 喝水\n\n#2 开会');
+  it('numbers remind list entries with 8-char short IDs', () => {
+    expect(numberedReminderList(tasks.slice(0, 2), item => item.text)).toBe('#1 [a1b2c3d4] 喝水\n\n#2 [a1b2c3ff] 开会');
   });
 
   it('resolves a list number, a full ID or a unique prefix of at least 6 characters', () => {
