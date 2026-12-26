@@ -231,7 +231,12 @@ const PROVIDER_ENV_VARS: Readonly<Record<string, string>> = Object.freeze({
 export function providerEnvVarFor(provider: string): string {
   const known = PROVIDER_ENV_VARS[provider];
   if (known) return known;
-  const normalized = provider.trim().toUpperCase().replace(/[^A-Z0-9]+/gu, '_').replace(/^_+|_+$/gu, '');
+  let normalized = provider.trim().toUpperCase().replace(/[^A-Z0-9]+/gu, '_');
+  let start = 0;
+  while (start < normalized.length && normalized[start] === '_') start += 1;
+  let end = normalized.length;
+  while (end > start && normalized[end - 1] === '_') end -= 1;
+  normalized = normalized.slice(start, end);
   return normalized ? `${normalized}_API_KEY` : 'AI_API_KEY';
 }
 
@@ -256,7 +261,11 @@ const DEFAULT_PROBE_TIMEOUT_MS = 8_000;
 
 function resolveProbeRequest(input: AIProbeInput): { endpoint: string; headers: Record<string, string> } {
   const apiKey = input.apiKey?.trim() ?? '';
-  const stripSlash = (url: string) => url.replace(/\/+$/u, '');
+  const stripSlash = (url: string) => {
+    let end = url.length;
+    while (end > 0 && url[end - 1] === '/') end -= 1;
+    return end === url.length ? url : url.slice(0, end);
+  };
 
   if (input.provider === 'ollama') {
     const base = stripSlash(input.host?.trim() || input.baseUrl?.trim() || 'http://127.0.0.1:11434');
