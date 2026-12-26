@@ -898,3 +898,55 @@ describe('doctor outside a project (#1250 doctor-non-project-advice)', () => {
     } finally { fs.rmSync(root, { recursive: true, force: true }); }
   });
 });
+
+describe('offline doctor --json', () => {
+  it('emits structured JSON without requiring --live', async () => {
+    const { output, directory } = await runDoctor(dir => {
+      fs.writeFileSync(path.join(dir, 'zhin.config.json'), JSON.stringify({
+        configVersion: 2,
+        plugins: {},
+        http: { token: '${HTTP_TOKEN}', corsOrigins: ['https://console.zhin.dev'] },
+      }));
+    }, ['--json']);
+    try {
+      const parsed = JSON.parse(output) as {
+        ok: boolean;
+        level: string;
+        counts: { ok: number; info: number; warn: number; error: number };
+        checks: Array<{ name: string; status: string; message: string }>;
+        summary: string[];
+      };
+      expect(typeof parsed.ok).toBe('boolean');
+      expect(['ok', 'warn', 'error']).toContain(parsed.level);
+      expect(Array.isArray(parsed.checks)).toBe(true);
+      expect(parsed.checks.length).toBeGreaterThan(0);
+      expect(parsed.checks.some(c => c.name === '配置文件')).toBe(true);
+      expect(parsed.counts.ok + parsed.counts.info + parsed.counts.warn + parsed.counts.error).toBe(parsed.checks.length);
+      expect(Array.isArray(parsed.summary)).toBe(true);
+    } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+  });
+
+  it('emits structured JSON with ok=false when run outside a project', async () => {
+    const emptyDir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'doctor-json-non-project-')));
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(emptyDir);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const exit = vi.spyOn(process, 'exit').mockImplementation(() => { throw new Error('doctor exited'); });
+    try {
+      const { doctorCommand } = await import('../src/commands/doctor.js');
+      await doctorCommand.parseAsync(['node', 'zhin', '--json']).catch(() => {});
+      const parsed = JSON.parse(log.mock.calls.map(args => args.join(' ')).join('\n')) as {
+        ok: boolean;
+        level: string;
+        checks: Array<{ name: string; status: string }>;
+      };
+      expect(parsed.ok).toBe(false);
+      expect(parsed.level).toBe('error');
+      expect(parsed.checks.some(c => c.name === 'Zhin 项目' && c.status === 'error')).toBe(true);
+    } finally {
+      cwd.mockRestore();
+      log.mockRestore();
+      exit.mockRestore();
+      fs.rmSync(emptyDir, { recursive: true, force: true });
+    }
+  });
+});
