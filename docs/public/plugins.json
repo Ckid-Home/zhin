@@ -7,7 +7,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.45",
+      "version": "1.1.46",
       "npm": "https://www.npmjs.com/package/@zhin.js/a2a",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -17,7 +17,7 @@
         "agent2agent",
         "agent-mesh"
       ],
-      "lastUpdate": "2026-12-28T01:32:57.632Z"
+      "lastUpdate": "2026-12-31T06:04:13.226Z"
     },
     {
       "name": "@zhin.js/acp",
@@ -507,12 +507,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.12.10",
+      "version": "1.12.12",
       "npm": "https://www.npmjs.com/package/@zhin.js/agent",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-30T06:57:04.210Z"
+      "lastUpdate": "2026-12-31T11:14:36.654Z"
     },
     {
       "name": "@zhin.js/agent-feature",
@@ -553,7 +553,7 @@
       "category": [
         "framework"
       ],
-      "version": "1.10.30",
+      "version": "1.10.31",
       "npm": "https://www.npmjs.com/package/@zhin.js/cli",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -564,7 +564,7 @@
         "command-line",
         "tool"
       ],
-      "lastUpdate": "2026-12-30T06:59:25.905Z"
+      "lastUpdate": "2026-12-31T06:01:23.250Z"
     },
     {
       "name": "@zhin.js/client",
@@ -806,7 +806,7 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.9.30",
+      "version": "1.9.31",
       "npm": "https://www.npmjs.com/package/@zhin.js/gateway",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -816,7 +816,7 @@
         "console",
         "rbac"
       ],
-      "lastUpdate": "2026-12-30T06:57:04.080Z"
+      "lastUpdate": "2026-12-31T05:59:49.915Z"
     },
     {
       "name": "@zhin.js/handler",
@@ -839,12 +839,12 @@
       "author": "GitHub Actions",
       "isOfficial": true,
       "category": [],
-      "version": "1.1.6",
+      "version": "1.1.7",
       "npm": "https://www.npmjs.com/package/@zhin.js/harness",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
       "tags": [],
-      "lastUpdate": "2026-12-23T02:50:48.244Z"
+      "lastUpdate": "2026-12-31T05:58:50.073Z"
     },
     {
       "name": "@zhin.js/host-http",
@@ -1957,7 +1957,7 @@
         "service",
         "ai"
       ],
-      "version": "1.1.74",
+      "version": "1.1.76",
       "npm": "https://www.npmjs.com/package/@zhin.js/service-activity-feedback",
       "github": "git+https://github.com/zhinjs/zhin.git",
       "homepage": "https://github.com/zhinjs/zhin#readme",
@@ -1967,7 +1967,7 @@
         "reactions",
         "ai-status"
       ],
-      "lastUpdate": "2026-12-30T07:03:53.994Z"
+      "lastUpdate": "2026-12-31T11:16:08.860Z"
     },
     {
       "name": "@zhin.js/service-typesafe",
@@ -2089,5 +2089,5 @@
     "adapters": 22,
     "community": 0
   },
-  "updatedAt": "2026-12-31T05:50:24.540Z"
+  "updatedAt": "2027-01-01T06:12:51.809Z"
 }
